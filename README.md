@@ -313,7 +313,7 @@ sudo docker compose down
 ### 6. Running Container
 ![Container Running](docs/screenshots/assignment3/06-container-running.png)
 
-### 7. Project Running on the Production URL
+### 7. Exposing Port 5000 to Get the Production URL
 ![Production URL](docs/screenshots/assignment3/07-production-url.png)
 
 ### 8. Project Working on the VPS
