@@ -220,5 +220,108 @@ A successful workflow run confirms that the Docker configuration is valid and th
 ![GitHub Actions Success](docs/screenshots/github-actions-success.png)
 
 
+---
+
+# Assignment 3 – Deploying to a VPS (Production Deployment)
+
+In this assignment, the TaskTrack App from Assignment 2 was deployed to a remote Linux server and run inside Docker, simulating a real production deployment.
+
+## Production URL
+
+**Live URL:** https://6b0e9d29cf0b28df1f8bb141-3edbe6.node-eu-11b2.iximiuz.com
+
+> **Note:** The server is an iximiuz Labs playground, which is a temporary VM. The link only works while the playground is running, so the screenshots below are the proof of the deployment.
+
+## VPS Provider and Plan
+
+| Item | Details |
+|------|---------|
+| Provider | [iximiuz Labs](https://labs.iximiuz.com) (recommended by the instructor) |
+| Server type | Ubuntu 26.04 Playground (Linux VM) |
+| Resources | 4 vCPU, 10 GiB RAM |
+| Region | Europe |
+| Plan | Free plan (1 hour session) |
+| Access | Web-based terminal in the browser |
+
+> ClawCloud Run (the provider suggested in the assignment) shut down in May 2026, so iximiuz Labs was used instead.
+
+## How to Deploy TaskTrack on a VPS
+
+### 1. Check if Git and Docker are installed
+```bash
+git --version
+docker --version
+docker compose version
+```
+
+### 2. Install Docker (if it is not installed)
+```bash
+sudo apt-get update
+sudo apt-get install -y docker.io docker-compose-v2
+sudo systemctl start docker
+```
+
+### 3. Clone the repository
+```bash
+git clone https://github.com/aseelrami333-dotcom/TaskTrack-App.git
+cd TaskTrack-App
+```
+
+### 4. Build and run the container
+```bash
+sudo docker compose up --build -d
+```
+
+### 5. Verify the deployment
+```bash
+sudo docker ps
+curl http://localhost:5000
+```
+The container status should show `Up (healthy)` and port `5000` should be mapped.
+
+### 6. Make the app accessible from the internet
+On iximiuz Labs, open **Expose HTTP(S) Ports**, enter port `5000`, enable **Public**, and click **Expose**. This generates the public Production URL.
+
+On a regular VPS, the app is available at:
+```
+http://<SERVER_IP>:5000
+```
+(Port `5000` must be allowed in the server firewall.)
+
+### 7. Stop the application
+```bash
+sudo docker compose down
+```
+
+## Deployment Screenshots
+
+### 1. VPS Ready
+![VPS Ready](docs/screenshots/assignment3/01-vps-ready.png)
+
+### 2. Docker Not Installed Initially
+![Docker Not Found](docs/screenshots/assignment3/02-docker-not-found.png)
+
+### 3. Git and Docker Installation Verification
+![Git and Docker Installed](docs/screenshots/assignment3/03-git-docker-installed.png)
+
+### 4. Cloning the Repository
+![Git Clone](docs/screenshots/assignment3/04-git-clone.png)
+
+### 5. Docker Build Process
+![Docker Build](docs/screenshots/assignment3/05-docker-build.png)
+
+### 6. Running Container
+![Container Running](docs/screenshots/assignment3/06-container-running.png)
+
+### 7. Project Running on the Production URL
+![Production URL](docs/screenshots/assignment3/07-production-url.png)
+
+### 8. Project Working on the VPS
+![Project in Browser](docs/screenshots/assignment3/08-project-in-browser.png)
+
+## Deployment Notes
+
+The challenges I faced during deployment and how I solved them are documented in [docs/notes.md](docs/notes.md).
+
 
 
